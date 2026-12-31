@@ -38,27 +38,27 @@ You do not need to do anything after setup except name your invites correctly an
 
 **1. Connectors**
 
-At claude.ai/customize/connectors, connect Plaud and Google Calendar with your own accounts.
+At claude.ai/customize/connectors, connect **Plaud** and **Google Calendar** with your own accounts. 
 
 **2. Create a personal environment**
 
 At claude.ai/code, open the environment selector under the message box and choose New environment.
 
-Name: LBC Brain (your name)
+**Name:** LBC Brain <your name>
 
-Network access: Limited, with Allow package managers ticked.
+**Network access:** Limited, with Allow package managers ticked.
 
-Allowed domains, one per line:
+**Allowed domains, one per line:**
 
-script.google.com
+<code>script.google.com</code>
 
-script.googleusercontent.com
+<code>script.googleusercontent.com</code>
 
 Environment variables, one per line:
 
-SCRIPT_URL=<web app URL from the maintainer, ending in /exec>
+<code>SCRIPT_URL=<web app URL from the maintainer, ending in /exec></code>
 
-WEBHOOK_SECRET=<your key>
+<code>WEBHOOK_SECRET=<your key></code>
 
 Anyone who can use an environment can read its variables. Keep this one personal: do not share it with the organization.
 
@@ -66,23 +66,23 @@ Anyone who can use an environment can read its variables. Keep this one personal
 
 At claude.ai/code/routines, click New task (choose Cloud if asked).
 
-Name: LBC Transformation Brain (your name).
+**Name:** LBC Transformation Brain (your name).
 
-Instructions: paste the prompt from PROMPT.md in this repository, completely.
+**Instructions:** paste the prompt from PROMPT.md in this repository, completely.
 
-Repository: select this repository.
+**Repository:** select this repository.
 
-Cloud environment: select the environment from step 2.
+**Cloud environment:** select the environment from step 2.
 
-Connectors (Advanced settings, Connectors tab): remove everything except Plaud and Google Calendar.
+**Connectors (Advanced settings, Connectors tab):** remove what you want to remove, but keep at least **Plaud** and **Google Calendar**.
 
-Trigger: choose Schedule, any preset (for example weekly), then click Create.
+**Trigger:** choose Schedule, any preset (for example weekly), then click Create.
 
 On the task page, switch the task off. You will start it by hand first.
 
 **4. First run**
 
-Make a short Plaud recording (30 seconds) during a calendar event named TEST | my first run that you created for yourself (or add the prefix LBCT before the meeting).
+Make a short Plaud recording (30 seconds) during scheduled Google calendar event named <code>LBCT | My first run</code> that you created for yourself.
 
 On the task page, click Run now and open the run from History.
 
@@ -94,23 +94,23 @@ Whether the Brain is in dry-run (nothing filed) or live is set centrally by the 
 
 **5. Turn on the schedule**
 
-Only after the maintainer confirms your first run.
+(Only after the maintainer confirms your first run)
 
 Open the task menu, choose Edit, and in the trigger row select Custom.
 
 Enter (every hour at 7 minutes past, 09:07 to 19:07, Monday to Friday, Amsterdam time):
 
-CRON_TZ=Europe/Amsterdam 7 9-19 * * 1-5
+<code>CRON_TZ=Europe/Amsterdam 7 9-19 * * 1-5</code>
 
 Click Save changes and switch the task on.
 
-Naming your invites
+**Naming your invites**
 
-LBCT | <forum or topic> | <milestone IDs>
+<code>LBCT | <forum or topic> | <milestone IDs><code>
 
-Examples: LBCT | SteerCo | M-01, LBCT | Data platform design | M-07, LBCT | Weekly program check-in.
+Examples: <code>LBCT | SteerCo | M-01</code>, <code>LBCT | Data platform design | M-07</code>, <code>LBCT | Weekly program check-in</code>.
 
-Use the exact forum name for steering forums (for example SteerCo), so the meeting is recognized as tactical.
+Use the exact forum name for steering forums (for example <code>SteerCo</code>), so the meeting is recognized as tactical.
 
 Leave the date out of the title. It is added automatically.
 
@@ -127,14 +127,14 @@ The script sets the level and column itself, from who accepted:
 | Strategic             | At least one accepted C-level attendee, excluding the CDO                       |
 | Tactical              | No C-level attendee who accepted, and the title matches a named steering forum  |
 | Operational           |  Everything else                                                                |
-| Internal function     |  Program attendees from one function (or none)                                  |
+| Internal function (1 of 6)     |  Program attendees from one function (or none)                                  |
 | Cross-functional      |  Program attendees from several functions                                       |
 | Stakeholder           |  Anyone outside the program is an accepted attendee                             |
 
 
-Files go to the program repository on the Shared Drive, by column, function and level (for example 01 Internal functions / 00 Program team / 03 Operational). Meetings it cannot classify go to 00 Unclassified.
+Files go to the program repository on the Shared Drive, by column, function and level (for example <code>01 Internal functions / 00 Program team / 03 Operational</code>). Meetings it cannot classify go to <code>00 Unclassified</code>.
 
-Statuses you may see in your summary: proposed (filed), needs_review (filed, but someone must check, for example an attendee is not in the register), duplicate (already processed), rejected (title or data not accepted), dry_run (checked, nothing filed).
+Statuses you may see in your summary: <code>proposed</code> (filed), <code>needs_review</code> (filed, but someone must check, for example an attendee is not in the register), <code>duplicate</code> (already processed), <code>rejected</code> (title or data not accepted), <code>dry_run</code> (checked, nothing filed).
 
 # **Troubleshooting**
 
@@ -146,16 +146,17 @@ Statuses you may see in your summary: proposed (filed), needs_review (filed, but
 | 403, ENOTFOUND or "host not allowed"                        | Check the two allowed domains in your environment                                                                                                                         |   |
 | The run finished but a Plaud or Calendar tool seems missing | Your organization may require approval for that tool. Open the run and read the transcript. Ask your Claude admin                                                         |   |
 | "Too long (over 3 hours)"                                    | recordings longer than 3 hours are skipped for now. Long recordings take several minutes to process and use more of your Claude usage.                                                                                               |   |
-| The task stopped running                                    | Your GitHub connection may have lapsed. Reconnect it; tasks skip runs for up to 72 hours and then turn off                                                                |   |
+| The task stopped running                                    | Your GitHub connection may have lapsed. Reconnect it. Tasks skip runs for up to 72 hours and then turn off                                                                |   |
 | A run waits for permission                                  | Open the run from the task page and read what it asks. Do not approve anything you do not understand, and tell the maintainer                                             |   |
 
 # **Privacy and security**
-The task reads all your Plaud recordings and your calendar. The prompt limits what it opens and sends, but you are responsible for only using LBCT for meetings that are meant to be captured.
+The task reads all your Plaud recordings and your calendar. The prompt limits what it opens and sends, but you are responsible for only using <code>LBCT</code> for meetings that are meant to be captured.
 Transcripts are processed by Claude, stored in Plaud, and filed in the program repository. Legal and data protection review: [status and link].
 Report mistakes right away (a wrong recording filed, a key shared). The maintainer can remove files and replace keys.
-Support
 
-Ask [maintainer] first, then [deputy]. Do not paste keys, URLs, transcripts or attendee lists in tickets or chats.
+**Support**
+
+Ask Harald Eversmann. Do not paste keys, URLs, transcripts or attendee lists in tickets or chats.
 
 **Changelog**
 1.0: first version (pilot).
