@@ -5,6 +5,7 @@ Pilot. Version 1.0, [date]. Maintainer: [name]. Deputy: [name].
 This repository holds the small helper script that your own Claude scheduled task uses to send meeting transcripts to the Transformation Brain. Each person runs their own task with their own Plaud and Google Calendar connections. Only this repository is shared.
 
 **What it does**
+
 Your task looks at your Plaud recordings from the last 48 hours.
 It matches each one to a calendar event (start within 10 minutes) and only continues if the invite title starts with LBCT (during the pilot, TEST also works). All other recordings are skipped and their transcripts are never opened.
 For matching recordings it sends the title, time, attendees (with their responses) and the transcript to the Brain's import script.
@@ -13,6 +14,7 @@ The script classifies the meeting, files the transcript in the program repositor
 You do not need to do anything after setup except name your invites correctly and record.
 
 **Rules that always apply**
+
 - Only invites that start with LBCT are processed. Use it only for program meetings that are meant to be captured.
 - Never record HR conversations, appraisals, recruitment, health topics, or meetings of employee representatives. Do not put LBCT in those invites.
 - Tell participants. Add this line to the invite description (wording to be confirmed by legal): "This meeting is recorded and transcribed to track program decisions, actions and milestones, not to assess individuals."
@@ -21,6 +23,7 @@ You do not need to do anything after setup except name your invites correctly an
 - Your task must not commit, push or create branches. If you see claude/ branches appear in this repository, tell the maintainer.
 
 **Before you start, you need:**
+
 [ ] A Claude plan with scheduled tasks / Claude Code on the web, and your organization's scheduled-tasks setting turned on (ask your Claude admin if you cannot see "New task").
 [ ] A GitHub account in the organization with read access to this repository, and GitHub connected to your Claude account.
 [ ] A Plaud account in the Team workspace. Use your work account, not a personal one.
@@ -29,6 +32,7 @@ You do not need to do anything after setup except name your invites correctly an
 [ ] A row for you in the People register (email, home function, program yes/no, C-level yes/no). Ask the maintainer.
 
 **Setup (about 20 minutes)**
+
 **1. Connectors**
 
 At claude.ai/customize/connectors, connect Plaud and Google Calendar with your own accounts.
@@ -59,8 +63,10 @@ Cloud environment: select the environment from step 2.
 Connectors (Advanced settings, Connectors tab): remove everything except Plaud and Google Calendar.
 Trigger: choose Schedule, any preset (for example weekly), then click Create.
 On the task page, switch the task off. You will start it by hand first.
-4. First run
-Make a short Plaud recording (30 seconds) during a calendar event named TEST | my first run that you created for yourself.
+
+**4. First run**
+
+Make a short Plaud recording (30 seconds) during a calendar event named TEST | my first run that you created for yourself (or add the prefix LBCT before the meeting).
 On the task page, click Run now and open the run from History.
 Read the summary. You should see: 1 in scope, 1 sent, and a result such as dry_run or proposed with a folder.
 Ask the maintainer to confirm in the Import log that your run arrived.
