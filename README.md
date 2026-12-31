@@ -58,7 +58,7 @@ At <code>claude.ai/code</code>, open the environment selector under the message 
 
 Environment variables, one per line:
 
-<code>SCRIPT_URL=https://script.google.com/macros/s/AKfycbyoIgROdnd4Ue4SCncuVQzPEe5vTIWUPDI-BC6Hlz-mWItRazGk24Bb71sjkvFtjzin/exec</code>
+<code>SCRIPT_URL=<script url, ask Harald Eversmann></code>
 
 <code>WEBHOOK_SECRET=<your key, ask Harald Eversmann></code>
 
