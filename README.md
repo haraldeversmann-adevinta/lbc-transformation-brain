@@ -32,7 +32,7 @@ You do not need to do anything after setup except name your invites correctly an
 
 [ ] Google Calendar on your work account and linked to your Claude. See <code>https://claude.com/marketplace/plugins/google-calendar</code>
 
-[ ] The web app URL and your key, from the maintainer through the password manager.
+[ ] The web app URL and your key, from the maintainer.
 
 [ ] A row for you in the People register (email, home function, program yes/no, C-level yes/no). Ask the maintainer (Harald Eversmann)
 
