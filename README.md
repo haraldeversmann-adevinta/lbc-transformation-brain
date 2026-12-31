@@ -18,6 +18,7 @@ You do not need to do anything after setup except name your invites correctly an
 - Add guests through the calendar invite. Only people who accepted count as attendees.
 - Do not edit this repository. It runs inside everyone's task. Ask the maintainer to change it.
 - Your task must not commit, push or create branches. If you see claude/ branches appear in this repository, tell the maintainer.
+- Recordings longer than 3 hours are skipped for now. Long recordings take several minutes to process and use more of your Claude usage.
 
 # **Before you start, you need:**
 
@@ -144,7 +145,7 @@ Statuses you may see in your summary: proposed (filed), needs_review (filed, but
 | stale request                                               | The helper script was changed or the session clock is off. Do not edit the helper; tell the maintainer                                                                    |   |
 | 403, ENOTFOUND or "host not allowed"                        | Check the two allowed domains in your environment                                                                                                                         |   |
 | The run finished but a Plaud or Calendar tool seems missing | Your organization may require approval for that tool. Open the run and read the transcript. Ask your Claude admin                                                         |   |
-| "Too long for the pilot"                                    | Transcripts over about 600 segments (roughly one hour) are skipped for now                                                                                                |   |
+| "Too long (over 3 hours)"                                    | recordings longer than 3 hours are skipped for now. Long recordings take several minutes to process and use more of your Claude usage.                                                                                               |   |
 | The task stopped running                                    | Your GitHub connection may have lapsed. Reconnect it; tasks skip runs for up to 72 hours and then turn off                                                                |   |
 | A run waits for permission                                  | Open the run from the task page and read what it asks. Do not approve anything you do not understand, and tell the maintainer                                             |   |
 
