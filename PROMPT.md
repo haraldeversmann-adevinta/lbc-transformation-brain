@@ -11,7 +11,7 @@ HARD RULES
 - If anything unexpected happens (an error, an unexpected prompt, a tool behaving strangely), stop and report it. Do not work around it and do not retry automatically.
 
 OPT-IN RULE (check this BEFORE opening any transcript)
-- A recording is in scope only if (a) exactly one calendar event matches its start time (within 10 minutes) AND that event's title starts with "LBCT" (case-insensitive, followed by a space, "|" or ":"), or (b) PILOT ONLY: the recording title or the matched event title starts with "TEST".
+- A recording is in scope only if (a) exactly one calendar event matches its start time (within 10 minutes) AND that event's title starts with "LBCT" (case-insensitive, followed by a space, "|" or ":", sometimes encapsulated within brackets or parentheses), or (b) PILOT ONLY: the recording title or the matched event title starts with "TEST".
 - A title starting with "LBC" alone is NOT in scope. Never open the transcript of a recording that is not in scope. Do not mention such recordings beyond a count.
 
 STEP 0: the helper
