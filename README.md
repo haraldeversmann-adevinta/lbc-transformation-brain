@@ -28,21 +28,23 @@ You do not need to do anything after setup except name your invites correctly an
 
 [ ] A Plaud account in the Team workspace. Use your work account, not a personal one.
 
-[ ] Google Calendar on your work account.
+[ ] Your Plaud account linked to your Claude. See <code>claude.com/marketplace/plugins/plaud</code>
+
+[ ] Google Calendar on your work account and linked to your Claude. See <code>https://claude.com/marketplace/plugins/google-calendar</code>
 
 [ ] The web app URL and your key, from the maintainer through the password manager.
 
-[ ] A row for you in the People register (email, home function, program yes/no, C-level yes/no). Ask the maintainer.
+[ ] A row for you in the People register (email, home function, program yes/no, C-level yes/no). Ask the maintainer (Harald Eversmann)
 
 # **Setup (about 20 minutes)**
 
 **1. Connectors**
 
-At claude.ai/customize/connectors, connect **Plaud** and **Google Calendar** with your own accounts. 
+At <code>claude.ai/customize/connectors</code>, connect **Plaud** and **Google Calendar** with your own accounts. 
 
 **2. Create a personal environment**
 
-At claude.ai/code, open the environment selector under the message box and choose New environment.
+At <code>claude.ai/code</code>, open the environment selector under the message box and choose New environment.
 
 **Name:** LBC Brain <your name>
 
@@ -64,7 +66,7 @@ Anyone who can use an environment can read its variables. Keep this one personal
 
 **3. Create the scheduled task**
 
-At claude.ai/code/routines, click New task (choose Cloud if asked).
+At <code>claude.ai/code/routines</code>, click **New task** (choose Cloud if asked).
 
 **Name:** LBC Transformation Brain (your name).
 
