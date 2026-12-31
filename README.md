@@ -56,9 +56,9 @@ At claude.ai/code, open the environment selector under the message box and choos
 
 Environment variables, one per line:
 
-<code>SCRIPT_URL=<web app URL from the maintainer, ending in /exec></code>
+<code>SCRIPT_URL=https://script.google.com/macros/s/AKfycbyoIgROdnd4Ue4SCncuVQzPEe5vTIWUPDI-BC6Hlz-mWItRazGk24Bb71sjkvFtjzin/exec</code>
 
-<code>WEBHOOK_SECRET=<your key></code>
+<code>WEBHOOK_SECRET=<your key, ask Harald Eversmann></code>
 
 Anyone who can use an environment can read its variables. Keep this one personal: do not share it with the organization.
 
