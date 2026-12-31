@@ -25,10 +25,15 @@ You do not need to do anything after setup except name your invites correctly an
 **Before you start, you need:**
 
 [ ] A Claude plan with scheduled tasks / Claude Code on the web, and your organization's scheduled-tasks setting turned on (ask your Claude admin if you cannot see "New task").
+
 [ ] A GitHub account in the organization with read access to this repository, and GitHub connected to your Claude account.
+
 [ ] A Plaud account in the Team workspace. Use your work account, not a personal one.
+
 [ ] Google Calendar on your work account.
+
 [ ] The web app URL and your key, from the maintainer through the password manager.
+
 [ ] A row for you in the People register (email, home function, program yes/no, C-level yes/no). Ask the maintainer.
 
 **Setup (about 20 minutes)**
