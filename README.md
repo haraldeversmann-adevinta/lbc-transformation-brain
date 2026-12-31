@@ -120,7 +120,7 @@ Do not put names, sensitive topics, or the level in the title.
 
 Meetings without a calendar invite cannot be classified. Create the invite before you start recording.
 
-**What happens to your recording**
+# **What happens to your recording**
 
 The script sets the level and column itself, from who accepted:
 
@@ -138,7 +138,7 @@ Files go to the program repository on the Shared Drive, by column, function and 
 
 Statuses you may see in your summary: proposed (filed), needs_review (filed, but someone must check, for example an attendee is not in the register), duplicate (already processed), rejected (title or data not accepted), dry_run (checked, nothing filed).
 
-**Troubleshooting**
+# **Troubleshooting**
 
 | What you see                                                | What to do                                                                                                                                                                |   |
 |:-------------------------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---|
@@ -151,7 +151,7 @@ Statuses you may see in your summary: proposed (filed), needs_review (filed, but
 | The task stopped running                                    | Your GitHub connection may have lapsed. Reconnect it; tasks skip runs for up to 72 hours and then turn off                                                                |   |
 | A run waits for permission                                  | Open the run from the task page and read what it asks. Do not approve anything you do not understand, and tell the maintainer                                             |   |
 
-**Privacy and security**
+# **Privacy and security**
 The task reads all your Plaud recordings and your calendar. The prompt limits what it opens and sends, but you are responsible for only using LBCT for meetings that are meant to be captured.
 Transcripts are processed by Claude, stored in Plaud, and filed in the program repository. Legal and data protection review: [status and link].
 Report mistakes right away (a wrong recording filed, a key shared). The maintainer can remove files and replace keys.
