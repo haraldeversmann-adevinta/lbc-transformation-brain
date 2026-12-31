@@ -12,7 +12,7 @@ You do not need to do anything after setup except name your invites correctly an
 
 ## **Rules that always apply**
 
-- Only invites that start with LBCT are processed. Use it only for program meetings that are meant to be captured.
+- Only invites that start with <code>LBCT</code> are processed. Use it only for program meetings that are meant to be captured.
 - Never record HR conversations, appraisals, recruitment, health topics, or meetings of employee representatives. Do not put LBCT in those invites.
 - Tell participants. Add this line to the invite description (wording to be confirmed by legal): "This meeting is recorded and transcribed to track program decisions, actions and milestones, not to assess individuals."
 - Add guests through the calendar invite. Only people who accepted count as attendees.
