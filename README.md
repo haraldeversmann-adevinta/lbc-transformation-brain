@@ -1,10 +1,10 @@
-LBC Transformation Brain: Plaud to repository
+**LBC Transformation Brain: Plaud to repository**
 
 Pilot. Version 1.0, [date]. Maintainer: [name]. Deputy: [name].
 
 This repository holds the small helper script that your own Claude scheduled task uses to send meeting transcripts to the Transformation Brain. Each person runs their own task with their own Plaud and Google Calendar connections. Only this repository is shared.
 
-What it does
+**What it does**
 Your task looks at your Plaud recordings from the last 48 hours.
 It matches each one to a calendar event (start within 10 minutes) and only continues if the invite title starts with LBCT (during the pilot, TEST also works). All other recordings are skipped and their transcripts are never opened.
 For matching recordings it sends the title, time, attendees (with their responses) and the transcript to the Brain's import script.
@@ -12,28 +12,28 @@ The script classifies the meeting, files the transcript in the program repositor
 
 You do not need to do anything after setup except name your invites correctly and record.
 
-Rules that always apply
-Only invites that start with LBCT are processed. Use it only for program meetings that are meant to be captured.
-Not before legal clearance. Do not use LBCT for real meetings until the maintainer confirms that legal and employee-representative steps are complete.
-Never record HR conversations, appraisals, recruitment, health topics, or meetings of employee representatives. Do not put LBCT in those invites.
-Tell participants. Add this line to the invite description (wording to be confirmed by legal): "This meeting is recorded and transcribed to track program decisions, actions and milestones, not to assess individuals."
-Add guests through the calendar invite. Only people who accepted count as attendees.
-Never share or paste the key (WEBHOOK_SECRET) in chat, email or documents, and never put it in this repository.
-Do not edit this repository. It runs inside everyone's task. Ask the maintainer to change it.
-Your task must not commit, push or create branches. If you see claude/ branches appear in this repository, tell the maintainer.
-Before you start
+**Rules that always apply**
+- Only invites that start with LBCT are processed. Use it only for program meetings that are meant to be captured.
+- Never record HR conversations, appraisals, recruitment, health topics, or meetings of employee representatives. Do not put LBCT in those invites.
+- Tell participants. Add this line to the invite description (wording to be confirmed by legal): "This meeting is recorded and transcribed to track program decisions, actions and milestones, not to assess individuals."
+- Add guests through the calendar invite. Only people who accepted count as attendees.
+- Do not edit this repository. It runs inside everyone's task. Ask the maintainer to change it.
+- Your task must not commit, push or create branches. If you see claude/ branches appear in this repository, tell the maintainer.
+
+**Before you start, you need:**
 [ ] A Claude plan with scheduled tasks / Claude Code on the web, and your organization's scheduled-tasks setting turned on (ask your Claude admin if you cannot see "New task").
 [ ] A GitHub account in the organization with read access to this repository, and GitHub connected to your Claude account.
 [ ] A Plaud account in the Team workspace. Use your work account, not a personal one.
 [ ] Google Calendar on your work account.
 [ ] The web app URL and your key, from the maintainer through the password manager.
 [ ] A row for you in the People register (email, home function, program yes/no, C-level yes/no). Ask the maintainer.
-Setup (about 20 minutes)
-1. Connectors
+
+**Setup (about 20 minutes)**
+**1. Connectors**
 
 At claude.ai/customize/connectors, connect Plaud and Google Calendar with your own accounts.
 
-2. Create a personal environment
+**2. Create a personal environment**
 
 At claude.ai/code, open the environment selector under the message box and choose New environment.
 
@@ -48,7 +48,7 @@ WEBHOOK_SECRET=<your key>
 
 Anyone who can use an environment can read its variables. Keep this one personal: do not share it with the organization.
 
-3. Create the scheduled task
+**3. Create the scheduled task**
 
 At claude.ai/code/routines, click New task (choose Cloud if asked).
 
@@ -67,7 +67,7 @@ Ask the maintainer to confirm in the Import log that your run arrived.
 
 Whether the Brain is in dry-run (nothing filed) or live is set centrally by the maintainer. You cannot change it.
 
-5. Turn on the schedule
+**5. Turn on the schedule**
 
 Only after the maintainer confirms your first run.
 
@@ -84,33 +84,37 @@ Use the exact forum name for steering forums (for example SteerCo), so the meeti
 Leave the date out of the title. It is added automatically.
 Do not put names, sensitive topics, or the level in the title.
 Meetings without a calendar invite cannot be classified. Create the invite before you start recording.
-What happens to your recording
+
+
+**What happens to your recording**
 
 The script sets the level and column itself, from who accepted:
 
-	Rule
-Strategic	At least one accepted C-level attendee, excluding the CDO
-Tactical	No such attendee, and the title matches a named steering forum
-Operational	Everything else
-Stakeholder	Anyone outside the program is an accepted attendee
-Cross-functional	Program attendees from several functions
-Internal functions	Program attendees from one function (or none)
+						Rule
+Strategic				At least one accepted C-level attendee, excluding the CDO
+Tactical				No such attendee, and the title matches a named steering forum
+Operational				Everything else
+Stakeholder				Anyone outside the program is an accepted attendee
+Cross-functional		Program attendees from several functions
+Internal functions		Program attendees from one function (or none)
 
 Files go to the program repository on the Shared Drive, by column, function and level (for example 01 Internal functions / 00 Program team / 03 Operational). Meetings it cannot classify go to 00 Unclassified.
 
 Statuses you may see in your summary: proposed (filed), needs_review (filed, but someone must check, for example an attendee is not in the register), duplicate (already processed), rejected (title or data not accepted), dry_run (checked, nothing filed).
 
-Troubleshooting
-What you see	What to do
-Your recording was not picked up	Check: invite title starts with LBCT, a single event starts within 10 minutes of the recording, the recording is less than 48 hours old, and it was not already processed
-unauthorized	Your key is wrong or was replaced. Ask the maintainer for the current one
-stale request	The helper script was changed or the session clock is off. Do not edit the helper; tell the maintainer
+**Troubleshooting**
+
+What you see							What to do
+Your recording was not picked up		Check: invite title starts with LBCT, a single event starts within 10 minutes of the recording, the recording is less than 48 hours old, and it was not already processed
+unauthorized							Your key is wrong or was replaced. Ask the maintainer for the current one
+stale request							The helper script was changed or the session clock is off. Do not edit the helper; tell the maintainer
 403, ENOTFOUND or "host not allowed"	Check the two allowed domains in your environment
-The run finished but a Plaud or Calendar tool seems missing	Your organization may require approval for that tool. Open the run and read the transcript. Ask your Claude admin
-"Too long for the pilot"	Transcripts over about 600 segments (roughly one hour) are skipped for now
-The task stopped running	Your GitHub connection may have lapsed. Reconnect it; tasks skip runs for up to 72 hours and then turn off
-A run waits for permission	Open the run from the task page and read what it asks. Do not approve anything you do not understand, and tell the maintainer
-Privacy and security
+The run finished but a Plaud or 		Calendar tool seems missing	Your organization may require approval for that tool. Open the run and read the transcript. Ask your Claude admin
+"Too long for the pilot"				Transcripts over about 600 segments (roughly one hour) are skipped for now
+The task stopped running				Your GitHub connection may have lapsed. Reconnect it; tasks skip runs for up to 72 hours and then turn off
+A run waits for permission				Open the run from the task page and read what it asks. Do not approve anything you do not understand, and tell the maintainer
+
+**Privacy and security**
 The task reads all your Plaud recordings and your calendar. The prompt limits what it opens and sends, but you are responsible for only using LBCT for meetings that are meant to be captured.
 Transcripts are processed by Claude, stored in Plaud, and filed in the program repository. Legal and data protection review: [status and link].
 Report mistakes right away (a wrong recording filed, a key shared). The maintainer can remove files and replace keys.
@@ -118,5 +122,5 @@ Support
 
 Ask [maintainer] first, then [deputy]. Do not paste keys, URLs, transcripts or attendee lists in tickets or chats.
 
-Changelog
+**Changelog**
 1.0: first version (pilot).
