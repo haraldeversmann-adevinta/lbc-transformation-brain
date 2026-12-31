@@ -108,7 +108,7 @@ Click Save changes and switch the task on.
 
 ## **Naming your invites**
 
-**Naming convention:** <code>LBCT | <forum or topic> | <milestone IDs><code>
+**Naming convention:** <code>LBCT | <forum or topic> | <milestone IDs></code>
 
 Examples: <code>LBCT | SteerCo | M-01</code>, <code>LBCT | Data platform design | M-07</code>, <code>LBCT | Weekly program check-in</code>.
 
@@ -129,7 +129,7 @@ The script sets the level and column itself, from who accepted:
 | Strategic             | At least one accepted C-level attendee, excluding the CDO                       |
 | Tactical              | No C-level attendee who accepted, and the title matches a named steering forum  |
 | Operational           |  Everything else                                                                |
-| Internal function (1 of 6)     |  Program attendees from one function (or none)                                  |
+| Internal function (1 of 6)     |  Program attendees from one function (or none)                         |
 | Cross-functional      |  Program attendees from several functions                                       |
 | Stakeholder           |  Anyone outside the program is an accepted attendee                             |
 
