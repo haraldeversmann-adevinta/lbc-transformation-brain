@@ -1,7 +1,4 @@
 ## **LBC Transformation Brain: Plaud to repository**
-
-Pilot. Version 1.0, [date]. Maintainer: [name]. Deputy: [name].
-
 This repository holds the small helper script that your own Claude scheduled task uses to send meeting transcripts to the Transformation Brain. Each person runs their own task with their own Plaud and Google Calendar connections. Only this repository is shared.
 
 # **What it does**
