@@ -1,7 +1,7 @@
-## **LBC Transformation Brain: Plaud to repository**
+# **LBC Transformation Brain: Plaud to repository**
 This repository holds the small helper script that your own Claude scheduled task uses to send meeting transcripts to the Transformation Brain. Each person runs their own task with their own Plaud and Google Calendar connections. Only this repository is shared.
 
-# **What it does**
+## **What it does**
 
 1. Your task looks at your Plaud recordings from the last 48 hours.
 2. It matches each one to a calendar event (start within 10 minutes) **and only continues if the invite title starts with** <code>LBCT</code> (during the pilot, TEST also works). All other recordings are skipped and their transcripts are never opened.
@@ -10,7 +10,7 @@ This repository holds the small helper script that your own Claude scheduled tas
 
 You do not need to do anything after setup except name your invites correctly and record.
 
-# **Rules that always apply**
+## **Rules that always apply**
 
 - Only invites that start with LBCT are processed. Use it only for program meetings that are meant to be captured.
 - Never record HR conversations, appraisals, recruitment, health topics, or meetings of employee representatives. Do not put LBCT in those invites.
@@ -20,7 +20,7 @@ You do not need to do anything after setup except name your invites correctly an
 - Your task must not commit, push or create branches. If you see claude/ branches appear in this repository, tell the maintainer.
 - Recordings longer than 3 hours are skipped for now. Long recordings take several minutes to process and use more of your Claude usage.
 
-# **Before you start, you need:**
+## **Before you start, you need:**
 
 [ ] A Claude plan with scheduled tasks / Claude Code on the web, and your organization's scheduled-tasks setting turned on (ask your Claude admin if you cannot see "New task").
 
@@ -36,7 +36,7 @@ You do not need to do anything after setup except name your invites correctly an
 
 [ ] A row for you in the People register (email, home function, program yes/no, C-level yes/no). Ask the maintainer (Harald Eversmann)
 
-# **Setup (about 20 minutes)**
+## **Setup (about 20 minutes)**
 
 **1. Connectors**
 
@@ -106,9 +106,9 @@ Enter (every hour at 7 minutes past, 09:07 to 19:07, Monday to Friday, Amsterdam
 
 Click Save changes and switch the task on.
 
-**Naming your invites**
+## **Naming your invites**
 
-<code>LBCT | <forum or topic> | <milestone IDs><code>
+**Naming convention:** <code>LBCT | <forum or topic> | <milestone IDs><code>
 
 Examples: <code>LBCT | SteerCo | M-01</code>, <code>LBCT | Data platform design | M-07</code>, <code>LBCT | Weekly program check-in</code>.
 
@@ -120,7 +120,7 @@ Do not put names, sensitive topics, or the level in the title.
 
 Meetings without a calendar invite cannot be classified. Create the invite before you start recording.
 
-# **What happens to your recording**
+## **What happens to your recording**
 
 The script sets the level and column itself, from who accepted:
 
@@ -138,7 +138,7 @@ Files go to the program repository on the Shared Drive, by column, function and 
 
 Statuses you may see in your summary: <code>proposed</code> (filed), <code>needs_review</code> (filed, but someone must check, for example an attendee is not in the register), <code>duplicate</code> (already processed), <code>rejected</code> (title or data not accepted), <code>dry_run</code> (checked, nothing filed).
 
-# **Troubleshooting**
+## **Troubleshooting**
 
 | What you see                                                | What to do                                                                                                                                                                |   |
 |:-------------------------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---|
@@ -151,12 +151,12 @@ Statuses you may see in your summary: <code>proposed</code> (filed), <code>needs
 | The task stopped running                                    | Your GitHub connection may have lapsed. Reconnect it. Tasks skip runs for up to 72 hours and then turn off                                                                |   |
 | A run waits for permission                                  | Open the run from the task page and read what it asks. Do not approve anything you do not understand, and tell the maintainer                                             |   |
 
-# **Privacy and security**
+## **Privacy and security**
 The task reads all your Plaud recordings and your calendar. The prompt limits what it opens and sends, but you are responsible for only using <code>LBCT</code> for meetings that are meant to be captured.
 Transcripts are processed by Claude, stored in Plaud, and filed in the program repository. Legal and data protection review: [status and link].
 Report mistakes right away (a wrong recording filed, a key shared). The maintainer can remove files and replace keys.
 
-**Support**
+## **Support**
 
 Ask Harald Eversmann. Do not paste keys, URLs, transcripts or attendee lists in tickets or chats.
 
