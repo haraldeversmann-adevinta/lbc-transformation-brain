@@ -3,10 +3,10 @@ This repository holds the small helper script that your own Claude scheduled tas
 
 # **What it does**
 
-Your task looks at your Plaud recordings from the last 48 hours.
-It matches each one to a calendar event (start within 10 minutes) and only continues if the invite title starts with LBCT (during the pilot, TEST also works). All other recordings are skipped and their transcripts are never opened.
-For matching recordings it sends the title, time, attendees (with their responses) and the transcript to the Brain's import script.
-The script classifies the meeting, files the transcript in the program repository on the Shared Drive, and adds a row to the meeting index.
+1. Your task looks at your Plaud recordings from the last 48 hours.
+2. It matches each one to a calendar event (start within 10 minutes) **and only continues if the invite title starts with** <code> LBCT </code> (during the pilot, TEST also works). All other recordings are skipped and their transcripts are never opened.
+3. For matching recordings it sends the title, time, attendees (with their responses) and the transcript to the Brain's import script.
+4. The script classifies the meeting, files the transcript in the program repository on the Shared Drive, and adds a row to the meeting index.
 
 You do not need to do anything after setup except name your invites correctly and record.
 
