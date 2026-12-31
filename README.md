@@ -1,10 +1,10 @@
-**LBC Transformation Brain: Plaud to repository**
+## **LBC Transformation Brain: Plaud to repository**
 
 Pilot. Version 1.0, [date]. Maintainer: [name]. Deputy: [name].
 
 This repository holds the small helper script that your own Claude scheduled task uses to send meeting transcripts to the Transformation Brain. Each person runs their own task with their own Plaud and Google Calendar connections. Only this repository is shared.
 
-**What it does**
+# **What it does**
 
 Your task looks at your Plaud recordings from the last 48 hours.
 It matches each one to a calendar event (start within 10 minutes) and only continues if the invite title starts with LBCT (during the pilot, TEST also works). All other recordings are skipped and their transcripts are never opened.
@@ -13,7 +13,7 @@ The script classifies the meeting, files the transcript in the program repositor
 
 You do not need to do anything after setup except name your invites correctly and record.
 
-**Rules that always apply**
+# **Rules that always apply**
 
 - Only invites that start with LBCT are processed. Use it only for program meetings that are meant to be captured.
 - Never record HR conversations, appraisals, recruitment, health topics, or meetings of employee representatives. Do not put LBCT in those invites.
@@ -22,7 +22,7 @@ You do not need to do anything after setup except name your invites correctly an
 - Do not edit this repository. It runs inside everyone's task. Ask the maintainer to change it.
 - Your task must not commit, push or create branches. If you see claude/ branches appear in this repository, tell the maintainer.
 
-**Before you start, you need:**
+# **Before you start, you need:**
 
 [ ] A Claude plan with scheduled tasks / Claude Code on the web, and your organization's scheduled-tasks setting turned on (ask your Claude admin if you cannot see "New task").
 
@@ -36,7 +36,7 @@ You do not need to do anything after setup except name your invites correctly an
 
 [ ] A row for you in the People register (email, home function, program yes/no, C-level yes/no). Ask the maintainer.
 
-**Setup (about 20 minutes)**
+# **Setup (about 20 minutes)**
 
 **1. Connectors**
 
@@ -47,12 +47,19 @@ At claude.ai/customize/connectors, connect Plaud and Google Calendar with your o
 At claude.ai/code, open the environment selector under the message box and choose New environment.
 
 Name: LBC Brain (your name)
+
 Network access: Limited, with Allow package managers ticked.
+
 Allowed domains, one per line:
+
 script.google.com
+
 script.googleusercontent.com
+
 Environment variables, one per line:
+
 SCRIPT_URL=<web app URL from the maintainer, ending in /exec>
+
 WEBHOOK_SECRET=<your key>
 
 Anyone who can use an environment can read its variables. Keep this one personal: do not share it with the organization.
@@ -62,18 +69,27 @@ Anyone who can use an environment can read its variables. Keep this one personal
 At claude.ai/code/routines, click New task (choose Cloud if asked).
 
 Name: LBC Transformation Brain (your name).
+
 Instructions: paste the prompt from PROMPT.md in this repository, completely.
+
 Repository: select this repository.
+
 Cloud environment: select the environment from step 2.
+
 Connectors (Advanced settings, Connectors tab): remove everything except Plaud and Google Calendar.
+
 Trigger: choose Schedule, any preset (for example weekly), then click Create.
+
 On the task page, switch the task off. You will start it by hand first.
 
 **4. First run**
 
 Make a short Plaud recording (30 seconds) during a calendar event named TEST | my first run that you created for yourself (or add the prefix LBCT before the meeting).
+
 On the task page, click Run now and open the run from History.
+
 Read the summary. You should see: 1 in scope, 1 sent, and a result such as dry_run or proposed with a folder.
+
 Ask the maintainer to confirm in the Import log that your run arrived.
 
 Whether the Brain is in dry-run (nothing filed) or live is set centrally by the maintainer. You cannot change it.
@@ -83,19 +99,26 @@ Whether the Brain is in dry-run (nothing filed) or live is set centrally by the 
 Only after the maintainer confirms your first run.
 
 Open the task menu, choose Edit, and in the trigger row select Custom.
+
 Enter (every hour at 7 minutes past, 09:07 to 19:07, Monday to Friday, Amsterdam time):
+
 CRON_TZ=Europe/Amsterdam 7 9-19 * * 1-5
+
 Click Save changes and switch the task on.
+
 Naming your invites
+
 LBCT | <forum or topic> | <milestone IDs>
 
 Examples: LBCT | SteerCo | M-01, LBCT | Data platform design | M-07, LBCT | Weekly program check-in.
 
 Use the exact forum name for steering forums (for example SteerCo), so the meeting is recognized as tactical.
-Leave the date out of the title. It is added automatically.
-Do not put names, sensitive topics, or the level in the title.
-Meetings without a calendar invite cannot be classified. Create the invite before you start recording.
 
+Leave the date out of the title. It is added automatically.
+
+Do not put names, sensitive topics, or the level in the title.
+
+Meetings without a calendar invite cannot be classified. Create the invite before you start recording.
 
 **What happens to your recording**
 
