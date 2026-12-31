@@ -125,7 +125,7 @@ Meetings without a calendar invite cannot be classified. Create the invite befor
 The script sets the level and column itself, from who accepted:
 
 | Meeting categorization| Rule                                                                            |
-| ----------------------|---------------------------------------------------------------------------------|
+|:----------------------|:--------------------------------------------------------------------------------|
 | Strategic             | At least one accepted C-level attendee, excluding the CDO                       |
 | Tactical              | No C-level attendee who accepted, and the title matches a named steering forum  |
 | Operational           |  Everything else                                                                |
@@ -140,15 +140,16 @@ Statuses you may see in your summary: proposed (filed), needs_review (filed, but
 
 **Troubleshooting**
 
-What you see							What to do
-Your recording was not picked up		Check: invite title starts with LBCT, a single event starts within 10 minutes of the recording, the recording is less than 48 hours old, and it was not already processed
-unauthorized							Your key is wrong or was replaced. Ask the maintainer for the current one
-stale request							The helper script was changed or the session clock is off. Do not edit the helper; tell the maintainer
-403, ENOTFOUND or "host not allowed"	Check the two allowed domains in your environment
-The run finished but a Plaud or 		Calendar tool seems missing	Your organization may require approval for that tool. Open the run and read the transcript. Ask your Claude admin
-"Too long for the pilot"				Transcripts over about 600 segments (roughly one hour) are skipped for now
-The task stopped running				Your GitHub connection may have lapsed. Reconnect it; tasks skip runs for up to 72 hours and then turn off
-A run waits for permission				Open the run from the task page and read what it asks. Do not approve anything you do not understand, and tell the maintainer
+| What you see                                                | What to do                                                                                                                                                                |   |
+|:-------------------------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---|
+| Your recording was not picked up                            | Check: invite title starts with LBCT, a single event starts within 10 minutes of the recording, the recording is less than 48 hours old, and it was not already processed |   |
+| unauthorized                                                | Your key is wrong or was replaced. Ask the maintainer for the current one                                                                                                 |   |
+| stale request                                               | The helper script was changed or the session clock is off. Do not edit the helper; tell the maintainer                                                                    |   |
+| 403, ENOTFOUND or "host not allowed"                        | Check the two allowed domains in your environment                                                                                                                         |   |
+| The run finished but a Plaud or Calendar tool seems missing | Your organization may require approval for that tool. Open the run and read the transcript. Ask your Claude admin                                                         |   |
+| "Too long for the pilot"                                    | Transcripts over about 600 segments (roughly one hour) are skipped for now                                                                                                |   |
+| The task stopped running                                    | Your GitHub connection may have lapsed. Reconnect it; tasks skip runs for up to 72 hours and then turn off                                                                |   |
+| A run waits for permission                                  | Open the run from the task page and read what it asks. Do not approve anything you do not understand, and tell the maintainer                                             |   |
 
 **Privacy and security**
 The task reads all your Plaud recordings and your calendar. The prompt limits what it opens and sends, but you are responsible for only using LBCT for meetings that are meant to be captured.
