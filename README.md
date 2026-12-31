@@ -124,14 +124,14 @@ Meetings without a calendar invite cannot be classified. Create the invite befor
 
 The script sets the level and column itself, from who accepted:
 
-| Meeting categorization  | Rule |
-| ------------- |:-------------:|
-| Strategic     | At least one accepted C-level attendee, excluding the CDO     |
-| Tactical     | No C-level attendee who accepted, and the title matches a named steering forum      |
-| Operational      |  Everything else    |
-| Internal function    |  Program attendees from one function (or none)   |
-| Cross-functional      |  Program attendees from several functions    |
-| Stakeholder     |  Anyone outside the program is an accepted attendee   |
+| Meeting categorization| Rule                                                                            |
+| ----------------------|---------------------------------------------------------------------------------|
+| Strategic             | At least one accepted C-level attendee, excluding the CDO                       |
+| Tactical              | No C-level attendee who accepted, and the title matches a named steering forum  |
+| Operational           |  Everything else                                                                |
+| Internal function     |  Program attendees from one function (or none)                                  |
+| Cross-functional      |  Program attendees from several functions                                       |
+| Stakeholder           |  Anyone outside the program is an accepted attendee                             |
 
 
 Files go to the program repository on the Shared Drive, by column, function and level (for example 01 Internal functions / 00 Program team / 03 Operational). Meetings it cannot classify go to 00 Unclassified.
